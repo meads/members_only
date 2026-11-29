@@ -6,25 +6,25 @@ tables:
         id
         first_name
         last_name
-        username <- email
+        username # email
         passwords
-        membership_status
-        is_admin
+        is_member (default "false" or 0) # membership_status
+        is_admin (default "false" or 0)
 
     messages
         id
         title
-        timestamp
+        added # timestamp invisible in UI to non-members
         text
-        user_id
+        user_id # in the UI this will be the username of message creator, invisible to non-members
 
 setup authentication using passport
 add a confirmPassword field to the sign-up form and validate using express-validator custom validator
 
 When users sign up, they should not be automatically given membership status.
-    membership_status = member or non-member
     Add a page where members can “join the club” by entering a secret passcode
         if they enter the correct secret passcode then update their membership_status from non-member to member
+        by setting is_member on the user record.
 
 When a user is logged in give them a link to “Create a new message” (but only show it if they’re logged in!)
 
@@ -37,3 +37,12 @@ Anyone who comes to the site should be able to see a list of all messages, with 
 Users should be able to sign-up and create messages, but ONLY users that are members should be able to see the author and date of each message.
 
 Should have an Admin user that is able to see everything and also has the ability to delete messages
+
+
+pages:
+    signup # redirect to login on POST
+    login  # redirect to messages on POST
+    logout # redirect to login on POST
+    messages (view model is join on messages and users)
+    passcode # redirect to messages on POST
+    users (optional)
