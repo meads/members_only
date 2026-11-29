@@ -1,3 +1,4 @@
+# Members Only
 
 database: members_only
 tables:
