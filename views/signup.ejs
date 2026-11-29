@@ -6,18 +6,22 @@
 </head>
 <body>
   <h1>Sign Up</h1>
+  <%- include("partials/errors.ejs") %>
   <form action="/signup" method="POST">
     <label for="firstName">First Name: </label>
-    <input type="text" name="firstName" id="firstName">
+    <input type="text" name="firstName" id="firstName" value="<%= locals.firstName %>">
 
     <label for="lastName">Last Name: </label>
-    <input type="text" name="lastName" id="lastName">
+    <input type="text" name="lastName" id="lastName" value="<%= locals.lastName %>">
 
-    <label for="username">Username</label>
-    <input id="username" name="username" placeholder="username" type="text" />
+    <label for="username">Username: </label>
+    <input type="text" id="username" name="username" placeholder="username" value="<%= locals.username %>">
 
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" />
+    <label for="password">Password: </label>
+    <input type="password" id="password" name="password">
+
+    <label for="confirmPassword">Confirm Password: </label>
+    <input type="password" name="confirmPassword" id="confirmPassword">
 
     <button type="submit">Sign Up</button>
   </form>

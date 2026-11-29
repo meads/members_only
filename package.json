@@ -1,7 +1,7 @@
 {
   "name": "members-only",
   "version": "1.0.0",
-  "description": "database: members_only tables:     users         id         first_name         last_name         username # email         passwords         is_member (default \"false\" or 0) # membership_status         is_admin (default \"false\" or 0)",
+  "description": "",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -13,6 +13,7 @@
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
+    "express-validator": "^7.3.2",
     "passport": "^0.7.0",
     "passport-local": "^1.0.0",
     "pg": "^8.23.1"
