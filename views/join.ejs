@@ -8,6 +8,7 @@
 <body>
     <h1>Join the club</h1>
     <span>Enter the passcode to join.</span>
+    <%- include("partials/errors.ejs") %>
     <form action="/join" method="POST">
         <label for="passcode">Passcode: </label>
         <input type="text" name="passcode" id="passcode">

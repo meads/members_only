@@ -46,7 +46,7 @@ passport.serializeUser((user, done) => {
 passport.deserializeUser(async (id, done) => {
     try {
         const { rows } = await pool.query(
-            "SELECT id, first_name, last_name, username FROM users WHERE id = $1", [id]);
+            "SELECT id, first_name, last_name, username, is_member, is_admin FROM users WHERE id = $1", [id]);
         const user = rows[0];
         done(null, user);
     } catch(err) {
@@ -58,13 +58,32 @@ app.post(
   "/login",
   passport.authenticate("local", {
     successRedirect: "/",
-    failureRedirect: "/",
+    failureRedirect: "/login",
     failureMessage: true,
   })
 );
 
-app.get("/", (req, res) => {
-    res.render("index", { user: req.user });
+app.get("/", async (req, res) => {
+    if (!req.user) {
+        return res.render("login")
+    }
+
+    const sqlQuery = `
+    select 
+        m.id, 
+        m.title, 
+        m.added, 
+        m.text,
+        u.username
+    from messages m inner join users u
+    on m.user_id = u.id`
+    const { rows } = await pool.query(sqlQuery);
+
+    res.render("index", { user: req.user, messages: rows });
+});
+
+app.get("/login", (req, res) => {
+    res.render("login")
 });
 
 app.get("/signup", (req, res) => res.render("signup"));
@@ -126,6 +145,59 @@ app.get("/logout", (req, res, next) => {
         res.redirect("/");
     });
 });
+
+app.get("/join", (req, res) => {
+    res.render("join")
+});
+
+app.post("/join", 
+    body("passcode").trim().notEmpty().withMessage("passcode is required.").escape(),
+    body("passcode").custom(async (value, { req }) => {
+        if (value !== "cats") {
+            throw new Error("incorrect passcode.")
+        }
+        await pool.query("UPDATE users SET is_member = true WHERE id = $1", [req.user.id]);
+        return true;
+    }),
+    (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).render("join", {
+                errors: errors.array(),
+                passcode: req.body.passcode
+            });
+        }
+        res.redirect("/");
+    }
+);
+
+app.get("/message", (req, res) => { 
+    if (!req.user) {
+        return res.redirect("/login")
+    }
+    res.render("message");
+});
+
+app.post("/message", 
+    body("title").trim().notEmpty().withMessage("title is required.").escape(),
+    body("text").trim().notEmpty().withMessage("text is required.").escape(),
+    async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).render("message", {
+                errors: errors.array(),
+                title: req.body.title,
+                text: req.body.text
+            });
+        }
+        const title = req.body.title;
+        const text = req.body.text;
+        const userId = req.user.id;
+        await pool.query("INSERT INTO messages (title, text, user_id) VALUES($1, $2, $3);", [title, text, userId]);
+
+        res.redirect("/");
+    }
+);
 
 const PORT = process.env.APP_PORT;
 app.listen(PORT, (error) => {

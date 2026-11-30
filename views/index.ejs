@@ -2,23 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Home</title>
+  <title>Messages</title>
 </head>
 <body>
     <% if (locals.user) {%>
         <h1>WELCOME BACK <%= user.username %></h1>
         <a href="/logout">LOG OUT</a>
-    <% } else { %>
-        <h1>please log in</h1>
-        <form action="/login" method="POST">
-            <label for="username">Username</label>
-            <input id="username" name="username" placeholder="username" type="text" />
-
-            <label for="password">Password</label>
-            <input id="password" name="password" type="password" />
-
-            <button type="submit">Log In</button>
-        </form>
+        <a href="/message">Create a new message</a>
+        <a href="/join">Join the club</a>
+        <ul style="list-style: none; padding:0;">
+        <% messages.forEach(m => { %>
+            <li>
+                <span><%= user.is_member ? m.added : '' %></span><br>
+                <span><strong><%= user.is_member ? m.username : '' %></strong></span>
+                <span><i><%= m.title %></i></span><br>
+                <span><%= m.text %></span><br><br>
+            </li>
+        <% }) %>
+        </ul>
     <% } %>
 </body>
 </html>
