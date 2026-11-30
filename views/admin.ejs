@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Admin</title>
+</head>
+<body>
+    <h1>Become an admin.</h1>
+    <span>Enter the passcode to be promoted.</span>
+    <%- include("partials/errors.ejs") %>
+    <form action="/admin" method="POST">
+        <label for="passcode">Passcode: </label>
+        <input type="text" name="passcode" id="passcode">
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

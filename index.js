@@ -146,14 +146,39 @@ app.get("/logout", (req, res, next) => {
     });
 });
 
+app.get("/admin", (req, res) => {
+    res.render("admin");
+});
+
+app.post("/admin", 
+    body("passcode").trim().notEmpty().withMessage("passcode is required.").escape(),
+    body("passcode").custom(async (value, { req }) => {
+        if (value !== process.env.ADMIN_PASSCODE) {
+            throw new Error("incorrect passcode.")
+        }
+        await pool.query("UPDATE users SET is_admin = true WHERE id = $1", [req.user.id]);
+        return true;
+    }),
+    (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.status(400).render("admin", {
+                errors: errors.array(),
+                passcode: req.body.passcode
+            });
+        }
+        res.redirect("/");
+    }
+);
+
 app.get("/join", (req, res) => {
-    res.render("join")
+    res.render("join");
 });
 
 app.post("/join", 
     body("passcode").trim().notEmpty().withMessage("passcode is required.").escape(),
     body("passcode").custom(async (value, { req }) => {
-        if (value !== "cats") {
+        if (value !== process.env.MEMBERSHIP_PASSCODE) {
             throw new Error("incorrect passcode.")
         }
         await pool.query("UPDATE users SET is_member = true WHERE id = $1", [req.user.id]);
@@ -198,6 +223,14 @@ app.post("/message",
         res.redirect("/");
     }
 );
+
+// semantically speaking this should be a delete request handler but 
+// forms in html dont support that so this is a workaround. post that does a delete
+app.post("/message/:id", async (req, res) => {
+    const { id } = req.params;
+    await pool.query("DELETE FROM messages WHERE id = $1", [id]);
+    res.redirect("/");
+});
 
 const PORT = process.env.APP_PORT;
 app.listen(PORT, (error) => {

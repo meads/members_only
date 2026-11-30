@@ -10,13 +10,19 @@
         <a href="/logout">LOG OUT</a>
         <a href="/message">Create a new message</a>
         <a href="/join">Join the club</a>
+        <a href="/admin">Admin</a>
         <ul style="list-style: none; padding:0;">
         <% messages.forEach(m => { %>
             <li>
                 <span><%= user.is_member ? m.added : '' %></span><br>
                 <span><strong><%= user.is_member ? m.username : '' %></strong></span>
                 <span><i><%= m.title %></i></span><br>
-                <span><%= m.text %></span><br><br>
+                <span><%= m.text %></span><br>
+                <% if (user.is_admin) { %>
+                    <form action="/message/<%= m.id %>" method="post">
+                        <button type="submit">DELETE</button>
+                    </form>
+                <% } %><br>
             </li>
         <% }) %>
         </ul>
