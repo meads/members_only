@@ -46,3 +46,16 @@ pages:
     login  # (redirect to messages on POST)
     message # create a new message
     signup # (redirect to login on POST)
+
+
+## .env example
+
+DB_USER=node_app_user
+DB_PASSWORD=node_app_user
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=members_only
+APP_PORT=8080
+SESSION_SECRET="secret"
+MEMBERSHIP_PASSCODE="chats"
+ADMIN_PASSCODE="bats"
