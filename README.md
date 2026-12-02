@@ -50,6 +50,7 @@ pages:
 
 ## .env example
 
+```bash
 DB_USER=node_app_user
 DB_PASSWORD=node_app_user
 DB_HOST=localhost
@@ -59,3 +60,4 @@ APP_PORT=8080
 SESSION_SECRET="secret"
 MEMBERSHIP_PASSCODE="chats"
 ADMIN_PASSCODE="bats"
+```
