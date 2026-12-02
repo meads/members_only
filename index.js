@@ -69,24 +69,26 @@ app.get("/", async (req, res) => {
     }
 
     const sqlQuery = `
-    select 
+    SELECT 
         m.id, 
         m.title, 
         m.added, 
         m.text,
         u.username
-    from messages m inner join users u
-    on m.user_id = u.id`
+    FROM messages m INNER JOIN users u
+    ON m.user_id = u.id`
     const { rows } = await pool.query(sqlQuery);
 
     res.render("index", { user: req.user, messages: rows });
 });
 
 app.get("/login", (req, res) => {
-    res.render("login")
+    res.render("login");
 });
 
-app.get("/signup", (req, res) => res.render("signup"));
+app.get("/signup", (req, res) => {
+    res.render("signup");
+});
 
 app.post("/signup", 
     body("username").trim().notEmpty().withMessage("username is required.").escape(),

@@ -40,9 +40,9 @@ Should have an Admin user that is able to see everything and also has the abilit
 
 
 pages:
-    signup # redirect to login on POST
-    login  # redirect to messages on POST
-    logout # redirect to login on POST
-    messages (view model is join on messages and users)
-    passcode # redirect to messages on POST
-    users (optional)
+    admin # join as admin with passcode
+    index # messages (view model is join on messages and users)
+    join # join as member with passcode (redirect to messages on POST)
+    login  # (redirect to messages on POST)
+    message # create a new message
+    signup # (redirect to login on POST)

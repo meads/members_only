@@ -1,8 +1,10 @@
 <!-- views/partials/errors.ejs -->
 <% if (locals.errors) { %>
-    <ul>
-        <% errors.forEach(function(error) { %>
-            <li><%= error.msg %></li>            
-        <% }) %>
-    </ul>
+    <div class="alert alert-danger" role="alert">
+        <ul style="list-style: none;margin:0;">
+            <% errors.forEach(function(error) { %>
+                <li><%= error.msg %></li>            
+            <% }) %>
+        </ul>
+    </div>
 <% } %>
